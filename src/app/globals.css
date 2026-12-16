@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+[data-theme="500"] {
+  --brand-primary: #4c1d95;
+  --brand-secondary: #1e3a8a;
+  --brand-accent: #7c3aed;
+  --brand-soft: #ede9fe;
+  --brand-gradient: linear-gradient(135deg, #1e3a8a 0%, #4c1d95 55%, #6d28d9 100%);
+}
+
+[data-theme="100"] {
+  --brand-primary: #991b1b;
+  --brand-secondary: #7f1d1d;
+  --brand-accent: #dc2626;
+  --brand-soft: #fee2e2;
+  --brand-gradient: linear-gradient(135deg, #7f1d1d 0%, #991b1b 55%, #b91c1c 100%);
+}
+
+[data-theme="50"] {
+  --brand-primary: #065f46;
+  --brand-secondary: #064e3b;
+  --brand-accent: #059669;
+  --brand-soft: #d1fae5;
+  --brand-gradient: linear-gradient(135deg, #064e3b 0%, #065f46 55%, #047857 100%);
+}
+
+[data-theme="10"] {
+  --brand-primary: #9a3412;
+  --brand-secondary: #7c2d12;
+  --brand-accent: #ea580c;
+  --brand-soft: #ffedd5;
+  --brand-gradient: linear-gradient(135deg, #7c2d12 0%, #9a3412 55%, #c2410c 100%);
+}
+
+[data-theme="5"] {
+  --brand-primary: #7e22ce;
+  --brand-secondary: #6b21a8;
+  --brand-accent: #a855f7;
+  --brand-soft: #f3e8ff;
+  --brand-gradient: linear-gradient(135deg, #6b21a8 0%, #7e22ce 55%, #9333ea 100%);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-arabic), system-ui, -apple-system, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-arabic), system-ui, -apple-system, sans-serif;
+}
+
+/* Tabular numbers for crisp financial figures */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
