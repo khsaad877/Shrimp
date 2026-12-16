@@ -13,6 +13,17 @@ export const metadata: Metadata = {
   title: "ريالي (RIYALI) | إدارة المالية الشخصية",
   description:
     "تطبيق عصري لإدارة المالية الشخصية وتتبع المصروفات اليومية والشهرية والسنوية بالريال السعودي",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: ["/apple-touch-icon.png"],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
 };
 
 export default function RootLayout({
